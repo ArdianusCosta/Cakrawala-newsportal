@@ -143,7 +143,7 @@ body {
 
 @media (max-width: 767.98px) {
   body {
-    padding-top: 145px !important;
+    padding-top: 190px !important;
   }
 
   .header-container {
@@ -182,10 +182,88 @@ body {
     padding-bottom: 4px !important;
   }
 }
+
+/* ====== Mode Landscape HP / Layar Pendek (Tinggi <= 550px) ====== */
+@media (orientation: landscape) and (max-height: 550px) {
+  body {
+    padding-top: 85px !important;
+  }
+
+  .header-nav-main {
+    padding: 2px 0 !important;
+  }
+
+  .mobile-logo-wrapper {
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
+  }
+
+  .mobile-logo-img {
+    max-height: 36px !important;
+    max-width: 65% !important;
+  }
+
+  .desktop-logo-img {
+    max-height: 36px !important;
+  }
+
+  .search-input-field {
+    height: 32px !important;
+    font-size: 0.78rem !important;
+  }
+
+  .btn-tulis-berita {
+    height: 32px !important;
+    font-size: 0.72rem !important;
+    padding: 0 8px !important;
+    line-height: 30px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+
+  .social-header-icons .btn {
+    width: 32px !important;
+    height: 32px !important;
+    padding: 0 !important;
+  }
+
+  .social-header-icons i {
+    font-size: 1rem !important;
+  }
+}
 </style>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
+  // Auto-calculate exact header height dynamically to ensure category bar & content are never clipped
+  function adjustHeaderOffset() {
+    var header = document.querySelector('.header-main-wrapper');
+    if (!header) return;
+    var h = header.offsetHeight;
+    if (h > 0) {
+      document.body.style.setProperty('padding-top', (h + 8) + 'px', 'important');
+      document.documentElement.style.setProperty('--site-header-height', h + 'px');
+    }
+  }
+
+  adjustHeaderOffset();
+  window.addEventListener('load', adjustHeaderOffset);
+  window.addEventListener('resize', adjustHeaderOffset);
+  window.addEventListener('orientationchange', function() {
+    adjustHeaderOffset();
+    setTimeout(adjustHeaderOffset, 150);
+    setTimeout(adjustHeaderOffset, 350);
+  });
+
+  if (window.ResizeObserver) {
+    var headerElement = document.querySelector('.header-main-wrapper');
+    if (headerElement) {
+      new ResizeObserver(function() {
+        adjustHeaderOffset();
+      }).observe(headerElement);
+    }
+  }
+
   var toggleBtns = document.querySelectorAll('.category-toggle-btn');
   var categoryMenu = document.getElementById('categoryCollapseMenu');
   var closeTimer = null;

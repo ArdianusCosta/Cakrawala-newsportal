@@ -42,7 +42,7 @@ $pageDescription = 'Cakrawala Online, situs berita daerah dan nasional terpercay
       <div class="highlight-ticker-container mb-3">
         <div class="highlight-ticker-header border rounded-top overflow-hidden d-flex">
           <div class="ticker-label bg-danger text-white font-weight-bold px-3 py-2 d-flex align-items-center flex-grow-1 text-uppercase">
-            BERITA VIRAL
+            BERITA TERBARU
           </div>
         </div>
         
@@ -309,7 +309,7 @@ $pageDescription = 'Cakrawala Online, situs berita daerah dan nasional terpercay
 <script src="vendor/jquery/jquery.min.js"></script>
 <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
 
-<!-- Script to pause BERITA VIRAL running text animation on hover/touch on all devices (Mouse, Touch & Pointer support) -->
+<!-- Script to pause BERITA TERBARU running text animation on hover/touch on all devices (Mouse, Touch & Pointer support) -->
 <script>
 (function() {
   var tickerWraps = document.querySelectorAll('.ticker-wrapper, .highlight-ticker-container, .ticker-item, .ticker-content');

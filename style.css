@@ -194,6 +194,8 @@
     display: flex !important;
     flex-wrap: nowrap !important;
     align-items: center !important;
+    position: relative !important;
+    z-index: 5 !important;
   }
 
   .category-bar-scroll-wrapper {
@@ -1123,6 +1125,78 @@
     text-align: center !important;
     display: block !important;
     margin: 0 auto !important;
+  }
+}
+
+/* ==========================================================================
+   MOBILE & TABLET LANDSCAPE VIEWPORT OPTIMIZATION (Any device with short height)
+   Guarantees category bar visibility & compact sleek layout on all devices
+   ========================================================================== */
+@media (orientation: landscape) and (max-height: 550px) {
+  body {
+    padding-top: 85px !important;
+  }
+
+  .header-nav-main {
+    padding: 2px 0 !important;
+  }
+
+  .mobile-logo-wrapper {
+    padding: 2px 0 !important;
+  }
+
+  .mobile-logo-img {
+    height: auto !important;
+    max-height: 36px !important;
+    max-width: 60% !important;
+  }
+
+  .desktop-logo-img {
+    height: auto !important;
+    max-height: 36px !important;
+  }
+
+  .header-controls-wrapper {
+    gap: 6px !important;
+  }
+
+  .search-input-field {
+    height: 32px !important;
+    font-size: 13px !important;
+  }
+
+  .btn-tulis-berita {
+    height: 32px !important;
+    font-size: 12px !important;
+    padding: 0 10px !important;
+    line-height: 30px !important;
+  }
+
+  .social-header-icons .btn {
+    width: 32px !important;
+    height: 32px !important;
+  }
+
+  .social-header-icons i {
+    font-size: 1rem !important;
+  }
+
+  .category-bar-container {
+    min-height: 40px !important;
+    padding-top: 4px !important;
+    padding-bottom: 4px !important;
+    margin-bottom: 8px !important;
+  }
+
+  .category-bar-item {
+    font-size: 0.8rem !important;
+    padding: 4px 10px !important;
+  }
+
+  .category-arrow-btn {
+    width: 28px !important;
+    height: 28px !important;
+    min-width: 28px !important;
   }
 }
 
